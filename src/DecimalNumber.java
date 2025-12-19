@@ -98,7 +98,6 @@ public class DecimalNumber {
         // ---------------write your code BELOW this line only! ------------------
         if (!legalNumericString(s, 10))
             throw new IllegalArgumentException("invalid input");
-        // TODO Concatenation with an empty string is redundant, but this would render their initial line redundant as well so IDK
         ans = ans.concat(decimalIncrement(s, 1));
         // ---------------write your code ABOVE this line only! ------------------
         return ans;
@@ -125,22 +124,6 @@ public class DecimalNumber {
             ans = sum.toString() + decimalIncrement(s.substring(1), 0);
         ;    // ---------------write your code ABOVE this line only! ------------------
         return ans;
-    }
-    private static String decimalIncrementAmit(String s, int carry) {
-        String ans = "";
-        // ---------------write your code BELOW this line only! ------------------
-        if (carry == 0)
-            return ans;
-        if (s.isEmpty())
-            return "1";     // carry to int
-        int sum = toInt(s.charAt(0)) + carry;
-        int nextCarry = (int)(sum / 10);
-        Integer currentDigit = sum % 10;
-
-        return currentDigit.toString().concat(
-                decimalIncrement(s.substring(1), nextCarry)
-        );
-
     }
 
     //Task 1.3
