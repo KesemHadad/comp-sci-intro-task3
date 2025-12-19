@@ -12,7 +12,7 @@ public class DecimalNumber {
     public DecimalNumber(String value) {
         // ---------------write your code BELOW this line only! ------------------
         if (legalNumericString(value, 10))
-            decimalValue = value;       // TODO Minor: this?
+            decimalValue = value;
         else
             throw new IllegalArgumentException("invalid input");
         // ---------------write your code ABOVE this line only! ------------------
@@ -213,7 +213,7 @@ public class DecimalNumber {
     // 's' is a string representing a valid octal number.
     // number is an int.
     // Multiply value of the string by 2 for number of times.
-    // TODO Minor: Great function, subpar naming. I thought res = s*number, maybe repeatDouble(Sting s, int times)?
+    // TODO Minor: Great function, subpar naming. I thought res = s*number, maybe doubleStringRepeatedly(Sting s, int times)?
     private static String stringTimes(String s, int number) {
         String finalNumber = "";
         for (int i = 1; i <= number; i = i + 1) {
