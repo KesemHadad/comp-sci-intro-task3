@@ -23,7 +23,7 @@ public class DecimalNumber {
     // Constructs a DecimalNumber by converting the given value from the specified base to decimal.
     public DecimalNumber(String value, int base) {
         // ---------------write your code BELOW this line only! ------------------
-        if(base == 10)
+        if (base == 10)
             decimalValue = value;
         else if (base == 8)
             decimalValue = octalToDecimal(value);
@@ -113,16 +113,15 @@ public class DecimalNumber {
         if (carry == 0)
             ans = s;
         else if (s.length() == 1) {
-            if(sum < 10)
+            if (sum < 10)
                 ans = sum.toString();
             else
                 ans = "01";
-        }
-        else if (sum == 10)
+        } else if (sum == 10)
             // TODO Minor: The following line can switch carry with 1
             ans = "0" + decimalIncrement(s.substring(1), carry);
-         else
-             // TODO Minor: The following line can be switched with the following:
+        else
+            // TODO Minor: The following line can be switched with the following:
             // ans = sum.toString + s.substring(1)
             ans = sum.toString() + decimalIncrement(s.substring(1), 0);
         ;    // ---------------write your code ABOVE this line only! ------------------
@@ -155,8 +154,7 @@ public class DecimalNumber {
                 ans = moduloDoubleByTen.toString() + "1";
             else
                 ans = doubleDigit.toString();
-        }
-        else if (doubleDigit < 10)
+        } else if (doubleDigit < 10)
             ans = doubleDigit.toString() + decimalDouble(s.substring(1), 0);
         else
             ans = moduloDoubleByTen.toString() + decimalDouble(s.substring(1), 1);
