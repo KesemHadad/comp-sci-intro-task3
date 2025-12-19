@@ -23,7 +23,8 @@ public class DecimalNumber {
     // Constructs a DecimalNumber by converting the given value from the specified base to decimal.
     public DecimalNumber(String value, int base) {
         // ---------------write your code BELOW this line only! ------------------
-        if(base == 10)
+        // TODO Did not check input!
+        if (base == 10)
             decimalValue = value;
         else if (base == 8)
             decimalValue = octalToDecimal(value);
@@ -77,7 +78,7 @@ public class DecimalNumber {
     private static boolean legalNumericString(String s, int base) {
         boolean ans = true;
         // ---------------write your code BELOW this line only! ------------------
-        if (base <= 1 || base > 10)
+        if (base <= 1 || base > 10)     // TODO What about checking if s is null or empty? clause 1 of the definition
             ans = false;
         else {
             for (int i = 0; i < s.length() && ans; i = i + 1) {
@@ -85,6 +86,7 @@ public class DecimalNumber {
                     ans = false;
             }
         }
+        // TODO Notice you didn't check for clause 3
         // ---------------write your code ABOVE this line only! ------------------
         return ans;
     }
@@ -112,14 +114,16 @@ public class DecimalNumber {
         if (carry == 0)
             ans = s;
         else if (s.length() == 1) {
-            if(sum < 10)
+            if (sum < 10)
                 ans = sum.toString();
             else
                 ans = "01";
-        }
-        else if (sum == 10)
+        } else if (sum == 10)
+            // TODO Minor: The following line can switch carry with 1
             ans = "0" + decimalIncrement(s.substring(1), carry);
-         else
+        else
+            // TODO Minor: The following line can be switched with the following:
+            // ans = sum.toString + s.substring(1)
             ans = sum.toString() + decimalIncrement(s.substring(1), 0);
         ;    // ---------------write your code ABOVE this line only! ------------------
         return ans;
@@ -145,14 +149,13 @@ public class DecimalNumber {
         String ans = "";
         // ---------------write your code BELOW this line only! ------------------
         Integer doubleDigit = (toInt(s.charAt(0)) * 2) + carry;
-        Integer moduloDoubleByTen = doubleDigit % 10;
+        Integer moduloDoubleByTen = doubleDigit % 10;       // TODO Minor: better naming - leastSignificantDigit? currentDigit? The modulo is how, describe just the result
         if (s.length() == 1) {
             if (doubleDigit >= 10)
                 ans = moduloDoubleByTen.toString() + "1";
             else
                 ans = doubleDigit.toString();
-        }
-        else if (doubleDigit < 10)
+        } else if (doubleDigit < 10)
             ans = doubleDigit.toString() + decimalDouble(s.substring(1), 0);
         else
             ans = moduloDoubleByTen.toString() + decimalDouble(s.substring(1), 1);
@@ -186,7 +189,11 @@ public class DecimalNumber {
         if (s.length() == 1)
             ans = s;
         else
-            ans = stringPlus(stringTimes(octalToDecimal(s.substring(1)), 3), toInt(s.charAt(0)));
+            ans = stringPlus(
+                    stringTimes(
+                            octalToDecimal(s.substring(1)),
+                            3),
+                    toInt(s.charAt(0)));
         // ---------------write your code ABOVE this line only! ------------------
         return ans;
     }
@@ -206,6 +213,7 @@ public class DecimalNumber {
     // 's' is a string representing a valid octal number.
     // number is an int.
     // Multiply value of the string by 2 for number of times.
+    // TODO Minor: Great function, subpar naming. I thought res = s*number, maybe doubleStringRepeatedly(Sting s, int times)?
     private static String stringTimes(String s, int number) {
         String finalNumber = "";
         for (int i = 1; i <= number; i = i + 1) {
