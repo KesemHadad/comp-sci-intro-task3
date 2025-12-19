@@ -126,6 +126,22 @@ public class DecimalNumber {
         ;    // ---------------write your code ABOVE this line only! ------------------
         return ans;
     }
+    private static String decimalIncrementAmit(String s, int carry) {
+        String ans = "";
+        // ---------------write your code BELOW this line only! ------------------
+        if (carry == 0)
+            return ans;
+        if (s.isEmpty())
+            return "1";     // carry to int
+        int sum = toInt(s.charAt(0)) + carry;
+        int nextCarry = (int)(sum / 10);
+        Integer currentDigit = sum % 10;
+
+        return currentDigit.toString().concat(
+                decimalIncrement(s.substring(1), nextCarry)
+        );
+
+    }
 
     //Task 1.3
     // 's' is a string representing a valid decimal number.
