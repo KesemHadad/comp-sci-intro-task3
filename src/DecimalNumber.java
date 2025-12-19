@@ -119,8 +119,11 @@ public class DecimalNumber {
                 ans = "01";
         }
         else if (sum == 10)
+            // TODO Minor: The following line can switch carry with 1
             ans = "0" + decimalIncrement(s.substring(1), carry);
          else
+             // TODO Minor: The following line can be switched with the following:
+            // ans = sum.toString + s.substring(1)
             ans = sum.toString() + decimalIncrement(s.substring(1), 0);
         ;    // ---------------write your code ABOVE this line only! ------------------
         return ans;
