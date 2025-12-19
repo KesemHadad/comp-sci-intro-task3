@@ -98,6 +98,7 @@ public class DecimalNumber {
         // ---------------write your code BELOW this line only! ------------------
         if (!legalNumericString(s, 10))
             throw new IllegalArgumentException("invalid input");
+        // TODO Concatenation with an empty string is redundant, but this would render their initial line redundant as well so IDK
         ans = ans.concat(decimalIncrement(s, 1));
         // ---------------write your code ABOVE this line only! ------------------
         return ans;
