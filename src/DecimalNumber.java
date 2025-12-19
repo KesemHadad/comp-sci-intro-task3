@@ -12,7 +12,7 @@ public class DecimalNumber {
     public DecimalNumber(String value) {
         // ---------------write your code BELOW this line only! ------------------
         if (legalNumericString(value, 10))
-            decimalValue = value;
+            decimalValue = value;       // TODO Minor: this?
         else
             throw new IllegalArgumentException("invalid input");
         // ---------------write your code ABOVE this line only! ------------------
@@ -23,6 +23,7 @@ public class DecimalNumber {
     // Constructs a DecimalNumber by converting the given value from the specified base to decimal.
     public DecimalNumber(String value, int base) {
         // ---------------write your code BELOW this line only! ------------------
+        // TODO Did not check input!
         if (base == 10)
             decimalValue = value;
         else if (base == 8)
