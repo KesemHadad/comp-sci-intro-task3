@@ -77,7 +77,7 @@ public class DecimalNumber {
     private static boolean legalNumericString(String s, int base) {
         boolean ans = true;
         // ---------------write your code BELOW this line only! ------------------
-        if (base <= 1 || base > 10)
+        if (base <= 1 || base > 10)     // TODO What about checking if s is null or empty? clause 1 of the definition
             ans = false;
         else {
             for (int i = 0; i < s.length() && ans; i = i + 1) {
@@ -85,6 +85,7 @@ public class DecimalNumber {
                     ans = false;
             }
         }
+        // TODO Notice you didn't check for clause 3
         // ---------------write your code ABOVE this line only! ------------------
         return ans;
     }
