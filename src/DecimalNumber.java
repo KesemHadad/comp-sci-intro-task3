@@ -148,7 +148,7 @@ public class DecimalNumber {
         String ans = "";
         // ---------------write your code BELOW this line only! ------------------
         Integer doubleDigit = (toInt(s.charAt(0)) * 2) + carry;
-        Integer moduloDoubleByTen = doubleDigit % 10;
+        Integer moduloDoubleByTen = doubleDigit % 10;       // TODO Minor: better naming - leastSignificantDigit? currentDigit? The modulo is how, describe just the result
         if (s.length() == 1) {
             if (doubleDigit >= 10)
                 ans = moduloDoubleByTen.toString() + "1";
