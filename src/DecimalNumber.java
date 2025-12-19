@@ -188,7 +188,11 @@ public class DecimalNumber {
         if (s.length() == 1)
             ans = s;
         else
-            ans = stringPlus(stringTimes(octalToDecimal(s.substring(1)), 3), toInt(s.charAt(0)));
+            ans = stringPlus(
+                    stringTimes(
+                            octalToDecimal(s.substring(1)),
+                            3),
+                    toInt(s.charAt(0)));
         // ---------------write your code ABOVE this line only! ------------------
         return ans;
     }
@@ -208,6 +212,7 @@ public class DecimalNumber {
     // 's' is a string representing a valid octal number.
     // number is an int.
     // Multiply value of the string by 2 for number of times.
+    // TODO Minor: Great function, subpar naming. I thought res = s*number, maybe repeatDouble(Sting s, int times)?
     private static String stringTimes(String s, int number) {
         String finalNumber = "";
         for (int i = 1; i <= number; i = i + 1) {
