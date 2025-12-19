@@ -41,6 +41,7 @@ public class TestDecimalNumber {
         testConstructorWithBaseString("36", 8, "15");
         testConstructorWithBaseString("0", 8, "0");
         testConstructorWithBaseString("7777", 8, "5904");
+        testConstructorWithBaseString("07777", 8, "06723");
 
 
 
